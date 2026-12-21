@@ -1,0 +1,54 @@
+<main class="login-screen">
+  <section class="login-card" aria-labelledby="loginHeading">
+    <div class="login-brand">
+      <span class="login-brand-mark" aria-hidden="true">✳</span>
+      <span>
+        <strong>Studio Plan</strong>
+        <small>CONTENT WORKSPACE</small>
+      </span>
+    </div>
+
+    <div class="login-copy">
+      <div class="login-eyebrow">Workspace access</div>
+      <h1 id="loginHeading">Selamat datang kembali</h1>
+      <p>Masuk ke akun Anda untuk melanjutkan pekerjaan konten.</p>
+    </div>
+
+    <form id="loginForm" class="login-form" novalidate>
+      <label for="loginUsername">Username</label>
+      <input
+        id="loginUsername"
+        name="username"
+        type="text"
+        autocomplete="username"
+        placeholder="Masukkan username"
+        required
+      />
+
+      <label for="loginPassword">Password</label>
+      <input
+        id="loginPassword"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Masukkan password"
+        required
+      />
+
+      <label class="login-remember" for="rememberMe">
+        <input id="rememberMe" name="rememberMe" type="checkbox" />
+        <span>
+          <strong>Ingat saya</strong>
+          <small>Tetap masuk di perangkat ini</small>
+        </span>
+      </label>
+
+      <p class="login-error" id="loginError" role="alert" hidden></p>
+      <button class="btn primary login-submit" type="submit" id="loginButton">
+        Masuk ke dashboard
+      </button>
+    </form>
+
+    <p class="login-security">Akses hanya untuk anggota Content Workspace.</p>
+  </section>
+</main>

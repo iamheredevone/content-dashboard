@@ -1,0 +1,69 @@
+<section id="listView" class="tab-view">
+  <section class="platform-head">
+    <div>
+      <div class="eyebrow">Instagram workspace</div>
+      <h1>Content Plan Instagram</h1>
+    </div>
+    <div class="month" id="monthLabel">◷ &nbsp;Semua jadwal</div>
+  </section>
+  <div class="toolbar">
+    <div class="search">
+      <span>⌕</span
+      ><input
+        id="searchInput"
+        type="search"
+        placeholder="Cari topik, headline, PIC…"
+      />
+    </div>
+    <select id="monthFilter" class="filter">
+      <option value="">Semua bulan</option>
+      <option value="01">Januari</option>
+      <option value="02">Februari</option>
+      <option value="03">Maret</option>
+      <option value="04">April</option>
+      <option value="05">Mei</option>
+      <option value="06">Juni</option>
+      <option value="07">Juli</option>
+      <option value="08">Agustus</option>
+      <option value="09">September</option>
+      <option value="10">Oktober</option>
+      <option value="11">November</option>
+      <option value="12">Desember</option></select
+    ><select id="yearFilter" class="filter">
+      <option value="">Semua tahun</option></select
+    ><button class="btn" id="clearFilter">Reset filter</button>
+  </div>
+  <section class="table-card">
+    <div class="table-head">
+      <strong>Daftar konten</strong><span id="resultCount">0 item</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>PIC</th>
+            <th>Date</th>
+            <th>Topik</th>
+            <th>Content Type</th>
+            <th>Tittle / Hook / Headline</th>
+            <th>Subline</th>
+            <th>POV</th>
+            <th>Theme / Remarks</th>
+            <th>Reference (Copy Design/Editing/Etc)</th>
+            <th>Reference Content</th>
+            <th>Caption</th>
+            <th>#Hashtag</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot">
+      <span class="hint"
+        >✎ &nbsp;Klik sel untuk mengedit. Perubahan tersimpan otomatis.</span
+      ><span>Data lokal · <span id="saveState">Tersimpan</span></span>
+    </div>
+  </section>
+</section>
+<section id="platformPlaceholder" class="platform-placeholder" hidden></section>

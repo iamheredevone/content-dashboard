@@ -1,0 +1,717 @@
+/* =========================================================
+   Overview cards — versi mudah dibaca
+   Perubahan utama:
+   - Ukuran teks minimum 12px (sebelumnya 9–11px)
+   - Warna teks lebih gelap agar kontras cukup (≥ 4.5:1)
+   - Jarak (padding/gap) lebih lega antar elemen
+   - Angka memakai tabular-nums agar kolom rapi
+   ========================================================= */
+
+:root {
+  --card-bg: #ffffff;
+  --card-soft: #f8faf7;
+  --card-line: #e3e8e1;
+  --card-line-soft: #edf1eb;
+
+  --text-strong: #1f2a22;   /* judul & angka penting */
+  --text-body: #3a463d;     /* isi tabel, label */
+  --text-muted: #5b675e;    /* deskripsi, keterangan */
+
+  --c-todo: #d9a9cd;
+  --c-progress: #e0a556;
+  --c-review: #4fb3c0;
+  --c-done: #7f79d6;
+
+  --radius-card: 14px;
+  --radius-sm: 9px;
+}
+
+/* ---------- Kartu dasar ---------- */
+/* min-width:0 mencegah tabel lebar mendorong kartu keluar layar */
+.overview-grid > *,
+.stats > * {
+  min-width: 0;
+}
+.overview-card {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: 0 1px 2px rgba(20, 30, 22, 0.04);
+}
+.overview-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.overview-card-head strong {
+  display: block;
+  color: var(--text-strong);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.overview-card-head p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.overview-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: var(--card-soft);
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* ---------- Kartu statistik ---------- */
+.stat {
+  padding: 18px 20px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+.stat strong {
+  display: block;
+  margin: 10px 0 4px;
+  color: var(--text-strong);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- Grafik progres (kanban) ---------- */
+.task-progress-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(48px, 1fr));
+  align-items: end;
+  gap: 16px;
+  height: 220px;
+  padding: 16px 6px 0;
+  border-bottom: 1px solid var(--card-line);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 49px,
+    var(--card-line-soft) 50px
+  );
+}
+.chart-bar-column {
+  display: grid;
+  grid-template-rows: 20px 1fr 38px;
+  align-items: end;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.chart-bar-column strong {
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.chart-bar-track {
+  display: flex;
+  height: 100%;
+  align-items: end;
+  justify-content: center;
+}
+.chart-bar {
+  display: block;
+  width: min(44px, 75%);
+  min-height: 0;
+  border-radius: 8px 8px 0 0;
+  transition: height 0.25s ease;
+}
+.chart-todo, .legend-todo { background: var(--c-todo); }
+.chart-progress, .legend-progress { background: var(--c-progress); }
+.chart-review, .legend-review { background: var(--c-review); }
+.chart-done, .legend-done { background: var(--c-done); }
+
+.chart-bar-column > span {
+  align-self: start;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  color: var(--text-body);
+  font-size: 12px;
+}
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---------- Toolbar & filter ---------- */
+.performance-card {
+  margin-bottom: 16px;
+}
+.performance-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.performance-filter {
+  display: grid;
+  gap: 6px;
+  color: var(--text-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+.performance-filter select {
+  min-width: 130px;
+  padding: 9px 11px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+}
+.performance-chart-card .performance-filter {
+  margin: -6px 0 10px;
+}
+.progress-chart-card .performance-filter {
+  margin: -6px 0 10px;
+}
+.progress-chart-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+.progress-chart-tools .performance-filter {
+  display: grid;
+  grid-template-rows: 16px 40px;
+  gap: 6px;
+  align-self: start;
+  min-width: 0;
+  max-width: 220px;
+}
+.progress-chart-tools .dashboard-filter-select .custom-select-trigger {
+  height: 40px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.progress-chart-tools .chart-report-button {
+  align-self: start;
+  margin-top: 22px;
+  min-height: 40px;
+  height: 40px;
+  white-space: nowrap;
+}
+.chart-report-button {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Tabel (progres, dinas, performa) ---------- */
+.progress-table-wrap,
+.performance-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-sm);
+}
+.progress-table,
+.performance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.performance-table {
+  min-width: 1050px;
+}
+.progress-table th,
+.performance-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--card-line);
+  background: var(--card-soft);
+  color: var(--text-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+.progress-table td,
+.performance-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--card-line-soft);
+  color: var(--text-body);
+  line-height: 1.45;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.progress-table td:first-child,
+.performance-table td:first-child {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.progress-table th.progress-number,
+.progress-table td.progress-number {
+  width: 48px;
+  min-width: 48px;
+  padding-right: 8px;
+  padding-left: 8px;
+  text-align: center;
+}
+.progress-kanban-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.progress-kanban-status.is-progress {
+  background: #f8e7c8;
+  color: #855713;
+}
+.progress-kanban-status.is-review {
+  background: #fff1bf;
+  color: #796200;
+}
+.progress-kanban-status.is-done {
+  background: #e3f0e4;
+  color: #2f6339;
+}
+.progress-table tbody tr:nth-child(even) td,
+.performance-table tbody tr:nth-child(even) td {
+  background: #fbfcfa;
+}
+.progress-table tbody tr:hover td,
+.performance-table tbody tr:hover td {
+  background: #f2f6f1;
+}
+.progress-table tbody tr:last-child td,
+.performance-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.performance-score {
+  display: inline-block;
+  min-width: 48px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #e3f0e4;
+  color: #2f6339;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Panel grafik performa ---------- */
+.performance-charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.performance-chart-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  background: var(--card-soft);
+}
+.performance-chart-panel h3 {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+.performance-line-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  overflow: visible;
+}
+.performance-line-chart svg text,
+.performance-bar-chart svg text {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+.performance-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+  color: var(--text-body);
+  font-size: 12px;
+}
+.performance-chart-legend span,
+.performance-pie-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.performance-chart-legend i,
+.performance-pie-legend i {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+.performance-bars {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  height: 195px;
+  padding: 12px 5px 4px;
+  border-bottom: 1px solid var(--card-line);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 43px,
+    var(--card-line-soft) 44px
+  );
+}
+.performance-bar-group {
+  display: grid;
+  grid-template-rows: 1fr 22px;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.performance-bar-group > strong {
+  align-self: end;
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--text-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.performance-bar-set {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  width: 100%;
+}
+.performance-bar-wrap {
+  display: flex;
+  align-items: end;
+  width: min(14px, 26%);
+  height: 100%;
+}
+.performance-bar-wrap i {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+}
+
+/* ---------- Pie chart ---------- */
+.pie-chart-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 190px;
+}
+.performance-pie-chart {
+  width: 145px;
+  height: 145px;
+  flex: 0 0 145px;
+  border-radius: 50%;
+}
+.performance-pie-legend {
+  display: grid;
+  gap: 10px;
+  color: var(--text-body);
+  font-size: 13px;
+}
+.performance-pie-legend strong {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Kartu Dinas Luar ---------- */
+.field-trip-card {
+  margin: 0 0 16px;
+}
+.field-trip-overview-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin: 0 0 16px;
+}
+.field-trip-overview-grid > .overview-card {
+  min-width: 0;
+  min-height: 340px;
+  height: 100%;
+}
+.field-trip-card .overview-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.field-trip-card .performance-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  width: 100%;
+}
+.field-trip-card .performance-toolbar > *,
+.field-trip-card .performance-filter,
+.field-trip-card .custom-select {
+  min-width: 0;
+}
+.field-trip-card .custom-select {
+  width: 100%;
+}
+.field-trip-card .custom-select-trigger {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.field-trip-card .performance-toolbar > .btn {
+  min-height: 40px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.field-trip-chart-layout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  min-height: 170px;
+  padding: 14px 0 4px 12px;
+  border-top: 1px solid var(--card-line-soft);
+}
+.field-trip-pie {
+  width: 136px;
+  height: 136px;
+  flex: 0 0 136px;
+}
+.field-trip-pie-legend,
+.field-trip-pie-legend span,
+.field-trip-pie-legend strong {
+  font-size: 13px;
+}
+.field-trip-pie-legend {
+  min-width: 120px;
+}
+.field-trip-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--card-line);
+  font-weight: 600;
+}
+
+/* ---------- Breakdown (content type & PIC) ---------- */
+.breakdown {
+  font-size: 13px;
+  color: var(--text-body);
+}
+
+/* ---------- Form task (tidak berubah secara fungsi) ---------- */
+.task-special-fields {
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  background: var(--card-soft);
+}
+.task-done-actions {
+  flex-wrap: wrap;
+}
+.task-delete-action {
+  color: #a74b43 !important;
+  border-color: #f0d8d4 !important;
+  background: #fff9f8 !important;
+}
+.task-delete-action:hover {
+  background: #fff0ed !important;
+  border-color: #e5bbb4 !important;
+}
+.danger-confirm {
+  background: #ad4d43 !important;
+  border-color: #ad4d43 !important;
+  color: #fff !important;
+}
+.task-special-fields[hidden],
+#customTaskNameField[hidden],
+.task-form-grid > label[hidden] {
+  display: none;
+}
+#customTaskNameField {
+  display: grid;
+  gap: 7px;
+  color: var(--text-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+#customTaskNameField input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1100px) {
+  .performance-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .performance-chart-panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1000px) {
+  .field-trip-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .progress-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .overview-card {
+    padding: 16px;
+  }
+  .field-trip-card .performance-toolbar > .btn {
+    grid-column: 1 / -1;
+  }
+  .field-trip-chart-layout {
+    gap: 18px;
+    padding: 12px 0;
+  }
+  .topline-actions {
+    gap: 6px;
+  }
+  .notification-panel {
+    right: -48px;
+  }
+}
+@media (max-width: 650px) {
+  .performance-charts {
+    grid-template-columns: 1fr;
+  }
+  .performance-chart-panel:last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 600px) {
+  .performance-card .overview-card-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .performance-toolbar {
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: end;
+  }
+  .stat strong {
+    font-size: 26px;
+  }
+}
+
+/* ---------- HP (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .overview-card {
+    padding: 14px;
+  }
+  .overview-card-head strong {
+    font-size: 15px;
+  }
+  .stat {
+    padding: 14px;
+  }
+  .stat strong {
+    font-size: 24px;
+  }
+  /* filter & tombol grafik progres jadi bertumpuk */
+  .progress-chart-tools {
+    grid-template-columns: 1fr;
+  }
+  .progress-chart-tools .performance-filter {
+    max-width: none;
+  }
+  .progress-chart-tools .chart-report-button {
+    margin-top: 0;
+    width: 100%;
+  }
+  .task-progress-chart {
+    gap: 10px;
+    height: 200px;
+  }
+  /* toolbar performa: filter penuh, tombol berbagi baris */
+  .performance-toolbar > .performance-filter {
+    flex: 1 1 100%;
+  }
+  .performance-toolbar > .btn {
+    flex: 1 1 0;
+  }
+  /* pie chart bertumpuk di atas legenda */
+  .pie-chart-layout,
+  .field-trip-chart-layout {
+    flex-direction: column;
+    align-items: stretch;
+    padding-left: 0;
+  }
+  .performance-pie-chart,
+  .field-trip-pie {
+    align-self: center;
+  }
+  .performance-pie-legend span {
+    display: flex;
+  }
+  .performance-chart-panel {
+    padding: 12px;
+  }
+}

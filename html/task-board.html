@@ -1,0 +1,30 @@
+<section id="taskView" class="task-view" hidden>
+  <section class="heading">
+    <div>
+      <div class="eyebrow">Workspace tasks</div>
+      <h1>Task Board</h1>
+      <p>Konten dari semua platform, dikelompokkan berdasarkan progres dan PIC.</p>
+    </div>
+    <div class="task-board-controls">
+      <label class="task-board-filter">
+        <span>Filter platform</span>
+        <div class="custom-select">
+          <button type="button" class="custom-select-trigger" id="taskPlatformTrigger">
+            Semua platform <span>&#8964;</span>
+          </button>
+          <div class="custom-select-menu" id="taskPlatformMenu" hidden></div>
+        </div>
+        <select class="native-select-hidden" id="taskPlatformFilter" aria-label="Filter task berdasarkan platform">
+          <option value="all">Semua platform</option>
+          <option value="Instagram">Instagram</option>
+          <option value="TikTok">TikTok</option>
+          <option value="YouTube">YouTube</option>
+          <option value="Threads">Threads</option>
+          <option value="Task Tambahan">Task Tambahan</option>
+        </select>
+      </label>
+      <button class="btn primary" id="addManualTaskBtn" type="button">+ Tambahkan Task</button>
+    </div>
+  </section>
+  <div class="task-board" id="taskBoard"></div>
+</section>

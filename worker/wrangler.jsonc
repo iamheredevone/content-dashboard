@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-plan-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "APP_ORIGIN": "https://studio-plan-api.iamhere-devone.workers.dev"
+  },
+  "assets": {
+    "directory": "../",
+    "binding": "ASSETS"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00052eb9c8484848a2d73df4ec868f9c"
+    }
+  ]
+}

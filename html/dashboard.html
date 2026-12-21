@@ -1,0 +1,332 @@
+<section id="overviewView" class="tab-view" hidden>
+  <section class="heading overview-heading">
+    <div>
+      <div class="eyebrow">Ringkasan content plan</div>
+      <h1>Content Overview</h1>
+      <p>Lihat distribusi konten dan pembagian tugas tim.</p>
+    </div>
+  </section>
+  <section class="stats overview-stats">
+    <div class="stat">
+      <div class="stat-top">Total konten <span class="stat-icon">▤</span></div>
+      <strong id="overviewTotal">0</strong
+      ><small>item dalam content plan</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Single Image <span class="stat-icon">▧</span></div>
+      <strong id="overviewSingle">0</strong
+      ><small id="singleShare">0% dari total konten</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Carousel <span class="stat-icon">▥</span></div>
+      <strong id="overviewCarousel">0</strong
+      ><small id="carouselShare">0% dari total konten</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Reels <span class="stat-icon">▷</span></div>
+      <strong id="overviewReels">0</strong
+      ><small id="reelsShare">0% dari total konten</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">YouTube <span class="stat-icon">▶</span></div>
+      <strong id="overviewYoutube">0</strong
+      ><small id="youtubeShare">0% dari total konten</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Utas Threads <span class="stat-icon">@</span></div>
+      <strong id="overviewThreads">0</strong
+      ><small id="threadsShare">0% dari total konten</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Konten TikTok <span class="stat-icon">♪</span></div>
+      <strong id="overviewTikTok">0</strong
+      ><small id="tiktokShare">0% dari total konten</small>
+    </div>
+  </section>
+  <div class="overview-grid progress-overview-grid">
+    <section class="overview-card progress-content-card">
+      <div class="overview-card-head">
+        <div>
+          <strong>Konten Progres</strong>
+          <p>Task yang sedang dikerjakan beserta PIC dan deadline.</p>
+        </div>
+        <span class="overview-symbol">↗</span>
+      </div>
+      <div class="progress-table-wrap">
+        <table class="progress-table">
+          <thead>
+            <tr>
+              <th class="progress-number">No</th>
+              <th>Konten</th>
+              <th>Platform</th>
+              <th>PIC</th>
+              <th>Deadline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="progressContentBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="overview-card progress-chart-card">
+      <div class="overview-card-head">
+        <div>
+          <strong>Grafik Progres Konten</strong>
+          <p id="taskChartDescription">Jumlah konten pada tiap tahap kanban.</p>
+        </div>
+        <span class="overview-symbol">▥</span>
+      </div>
+      <div class="progress-chart-tools">
+        <label class="performance-filter"
+          >Pilih PIC
+          <div class="custom-select dashboard-filter-select">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              id="performancePicTrigger"
+            >
+              Semua PIC <span>⌄</span>
+            </button>
+            <div
+              class="custom-select-menu"
+              id="performancePicMenu"
+              hidden
+            ></div>
+          </div>
+          <select class="native-select-hidden" id="performancePicFilter">
+            <option value="all">Semua PIC</option>
+            <option>Ilham</option>
+            <option>Adha</option>
+            <option>Deby</option>
+            <option>Junin</option>
+          </select></label
+        ><button
+          class="btn chart-report-button"
+          type="button"
+          id="downloadTaskProgressReport"
+        >
+          Unduh laporan + grafik
+        </button>
+      </div>
+      <div
+        id="taskProgressChart"
+        class="task-progress-chart"
+        role="img"
+        aria-label="Grafik progres konten"
+      ></div>
+      <div class="chart-legend">
+        <span><i class="legend-todo"></i>To do</span
+        ><span><i class="legend-progress"></i>Progres</span
+        ><span><i class="legend-review"></i>Review / QC</span
+        ><span><i class="legend-done"></i>Done</span>
+      </div>
+    </section>
+  </div>
+  <div class="overview-grid field-trip-overview-grid">
+    <section
+      class="overview-card pic-special-overview"
+      id="picSpecialOverview"
+      hidden
+    >
+      <div class="overview-card-head">
+        <div>
+          <strong>Jadwal Dinas &amp; LiveStream</strong>
+          <p>Ringkasan tugas khusus untuk PIC yang sedang login.</p>
+        </div>
+        <span class="overview-symbol">◷</span>
+      </div>
+      <div class="progress-table-wrap">
+        <table class="progress-table">
+          <thead>
+            <tr>
+              <th>Jenis Task</th>
+              <th>Hari &amp; Tanggal</th>
+              <th>Tujuan / Lokasi</th>
+              <th>Durasi</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="picSpecialTaskBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="overview-card field-trip-card">
+      <div class="overview-card-head">
+        <div>
+          <strong>Total Dinas Luar per PIC</strong>
+          <p>Distribusi tugas Dinas Luar berdasarkan tanggal pelaksanaan.</p>
+        </div>
+        <div class="performance-toolbar">
+          <label class="performance-filter"
+            >Bulan
+            <div class="custom-select">
+              <button
+                type="button"
+                class="custom-select-trigger"
+                id="fieldTripMonthTrigger"
+              >
+                Semua bulan <span>⌄</span>
+              </button>
+              <div
+                class="custom-select-menu"
+                id="fieldTripMonthMenu"
+                hidden
+              ></div>
+            </div>
+            <select class="native-select-hidden" id="fieldTripMonthFilter">
+              <option value="">Semua bulan</option>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select></label
+          ><label class="performance-filter"
+            >Tahun
+            <div class="custom-select">
+              <button
+                type="button"
+                class="custom-select-trigger"
+                id="fieldTripYearTrigger"
+              >
+                Semua tahun <span>⌄</span>
+              </button>
+              <div
+                class="custom-select-menu"
+                id="fieldTripYearMenu"
+                hidden
+              ></div>
+            </div>
+            <select class="native-select-hidden" id="fieldTripYearFilter">
+              <option value="">Semua tahun</option>
+            </select></label
+          ><button class="btn" type="button" id="downloadFieldTripBtn">
+            Unduh CSV</button
+          ><button
+            class="btn chart-report-button"
+            type="button"
+            id="downloadFieldTripReport"
+          >
+            Unduh laporan + grafik
+          </button>
+        </div>
+      </div>
+      <div class="field-trip-chart-layout">
+        <div
+          id="fieldTripPieChart"
+          class="performance-pie-chart field-trip-pie"
+        ></div>
+        <div id="fieldTripPieLegend" class="performance-pie-legend"></div>
+      </div>
+    </section>
+  </div>
+  <section class="overview-card performance-card">
+    <div class="overview-card-head">
+      <div>
+        <strong>Performa Anggota Tim</strong>
+        <p>
+          Ringkasan penyelesaian tugas dan ketepatan waktu dari seluruh
+          platform.
+        </p>
+      </div>
+      <div class="performance-toolbar">
+        <label class="performance-filter"
+          >Pilih PIC
+          <div class="custom-select dashboard-filter-select">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              id="performanceTableTrigger"
+            >
+              Semua PIC <span>⌄</span>
+            </button>
+            <div
+              class="custom-select-menu"
+              id="performanceTableMenu"
+              hidden
+            ></div>
+          </div>
+          <select class="native-select-hidden" id="performanceTableFilter">
+            <option value="all">Semua PIC</option>
+            <option>Ilham</option>
+            <option>Adha</option>
+            <option>Deby</option>
+            <option>Junin</option>
+          </select></label
+        ><button class="btn" type="button" id="downloadPerformanceBtn">
+          Unduh hasil CSV</button
+        ><button
+          class="btn chart-report-button"
+          type="button"
+          id="downloadPerformanceReport"
+        >
+          Unduh laporan + grafik
+        </button>
+      </div>
+    </div>
+    <div class="performance-charts">
+      <section class="performance-chart-panel">
+        <h3>Line Chart · Tren Performa</h3>
+        <div id="performanceLineChart" class="performance-line-chart"></div>
+      </section>
+      <section class="performance-chart-panel">
+        <h3>Bar / Column Chart · Perbandingan</h3>
+        <div id="performanceBarChart" class="performance-bar-chart"></div>
+      </section>
+      <section class="performance-chart-panel">
+        <h3>Pie Chart · Komposisi Status</h3>
+        <div class="pie-chart-layout">
+          <div id="performancePieChart" class="performance-pie-chart"></div>
+          <div id="performancePieLegend" class="performance-pie-legend"></div>
+        </div>
+      </section>
+    </div>
+    <div class="performance-table-wrap">
+      <table class="performance-table">
+        <thead>
+          <tr>
+            <th>Anggota Tim</th>
+            <th>Jabatan</th>
+            <th>Overall Performance</th>
+            <th>Jumlah Tugas Selesai</th>
+            <th>Total Tugas</th>
+            <th>Timeliness Success</th>
+            <th>Total Terlambat</th>
+            <th>% Selesai</th>
+            <th>% Terlambat</th>
+          </tr>
+        </thead>
+        <tbody id="teamPerformanceBody"></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="overview-grid">
+    <section class="overview-card">
+      <div class="overview-card-head">
+        <div>
+          <strong>Distribusi content type</strong>
+          <p>Jumlah konten berdasarkan format</p>
+        </div>
+        <span class="overview-symbol">◔</span>
+      </div>
+      <div id="typeBreakdown" class="breakdown"></div>
+    </section>
+    <section class="overview-card">
+      <div class="overview-card-head">
+        <div>
+          <strong>Konten per PIC</strong>
+          <p>Pembagian konten untuk setiap PIC</p>
+        </div>
+        <span class="overview-symbol">♙</span>
+      </div>
+      <div id="picBreakdown" class="breakdown"></div>
+    </section>
+  </div>
+</section>

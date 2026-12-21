@@ -1,0 +1,61 @@
+<section id="chatView" class="chat-view" hidden>
+  <section class="heading">
+    <div>
+      <div class="eyebrow">Workspace messages</div>
+      <h1>Chat</h1>
+      <p>Kirim pesan ke seluruh tim atau chat langsung dengan akun tertentu.</p>
+    </div>
+  </section>
+  <section class="chat-card">
+    <aside class="chat-contacts">
+      <strong>Percakapan</strong>
+      <div id="chatTabs" class="chat-tabs"></div>
+    </aside>
+    <div class="chat-conversation">
+      <header class="chat-conversation-head">
+        <div>
+          <strong id="chatConversationTitle">Chat All</strong
+          ><small id="chatConversationHint"
+            >Pesan terlihat oleh semua akun.</small
+          >
+        </div>
+        <span id="chatOnlineLabel">Tersimpan di perangkat ini</span>
+      </header>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="chatComposer" class="chat-composer">
+        <div class="chat-compose-fields">
+          <div id="chatReplyPreview" class="chat-reply-preview" hidden></div>
+          <div id="chatAttachmentPreview" class="chat-attachment-preview"></div>
+          <div class="chat-compose-row">
+            <textarea
+              id="chatInput"
+              rows="2"
+              maxlength="4000"
+              placeholder="Tulis pesan…"
+              aria-label="Tulis pesan"
+            ></textarea
+            ><input id="chatFiles" type="file" multiple hidden /><button
+              class="btn chat-emoji-button"
+              id="chatEmojiButton"
+              type="button"
+              title="Pilih emoji"
+              aria-label="Pilih emoji"
+            >
+              😊</button
+            ><button
+              class="btn chat-attach-button"
+              id="chatAttachButton"
+              type="button"
+              title="Lampirkan file"
+              aria-label="Lampirkan file"
+            >
+              ＋ Lampiran
+            </button>
+            <div class="chat-emoji-picker" id="chatEmojiPicker" hidden></div>
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Kirim</button>
+      </form>
+    </div>
+  </section>
+</section>

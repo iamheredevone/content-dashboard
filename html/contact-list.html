@@ -1,0 +1,54 @@
+<section id="contactListView" class="contact-page" hidden>
+  <header class="contact-header">
+    <div>
+      <p class="eyebrow">DIRECTORY</p>
+      <h1>Contact List <span id="contactTotal">(0)</span></h1>
+      <p class="page-description">Simpan dan temukan kontak Korwil, cabang, dan agen dalam satu tempat.</p>
+    </div>
+    <button class="contact-primary-button" id="addContactButton" type="button"><span aria-hidden="true">＋</span> Add New</button>
+  </header>
+
+  <section class="directory-toolbar" aria-label="Filter daftar kontak">
+    <div class="category-tabs" id="contactCategoryTabs" role="tablist" aria-label="Kategori kontak"></div>
+    <label class="contact-search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="contactSearch" type="search" placeholder="Cari nama, cabang, atau nomor..." autocomplete="off" />
+    </label>
+  </section>
+
+  <p class="contact-list-status" id="contactListStatus" role="status" hidden></p>
+  <section id="contactGrid" class="contact-grid" aria-live="polite"></section>
+  <section id="contactEmpty" class="empty-directory" hidden>
+    <div class="contact-empty-icon" aria-hidden="true">♧</div>
+    <h2 id="contactEmptyTitle">Mulai bangun daftar kontak</h2>
+    <p id="contactEmptyMessage">Tambahkan kontak Korwil, cabang, atau agen agar tim mudah menemukannya.</p>
+    <button class="contact-primary-button" id="contactEmptyAddButton" type="button"><span aria-hidden="true">＋</span> Tambah kontak</button>
+  </section>
+</section>
+
+<dialog id="contactModal" class="contact-dialog">
+  <header class="contact-dialog-header">
+    <div><p class="eyebrow">CONTACT DIRECTORY</p><h2 id="contactModalTitle">Tambah kontak baru</h2></div>
+    <button class="contact-icon-button" id="closeContactModal" type="button" aria-label="Tutup">×</button>
+  </header>
+  <form id="contactForm">
+    <div class="contact-form-grid">
+      <label class="contact-field full"><span>Nama kontak <i>*</i></span><input id="contactName" required maxlength="100" placeholder="Contoh: Budi Santoso" /></label>
+      <label class="contact-field"><span>Kategori</span><select id="contactCategory"><option value="Korwil">Korwil</option><option value="Cabang">Cabang</option><option value="Agen">Agen</option></select></label>
+      <label class="contact-field"><span>Wilayah / nama cabang</span><input id="contactArea" maxlength="120" placeholder="Contoh: Cabang Bandung" /></label>
+      <label class="contact-field"><span>Nomor telepon</span><input id="contactPhone" type="tel" maxlength="80" placeholder="Contoh: 62812..." /></label>
+      <label class="contact-field"><span>Email</span><input id="contactEmail" type="email" maxlength="120" placeholder="nama@perusahaan.co.id" /></label>
+      <label class="contact-field full"><span>Catatan / alamat</span><textarea id="contactNotes" rows="3" maxlength="500" placeholder="Informasi tambahan (opsional)"></textarea></label>
+      <label class="contact-field"><span>Kode kontak</span><input id="contactCode" maxlength="40" placeholder="Opsional" /></label>
+      <label class="contact-field"><span>Status sumber data</span><select id="contactSourceStatus"><option value="">Tidak ditentukan</option><option value="Sudah ada">Sudah ada</option><option value="Belum ada">Belum ada</option></select></label>
+    </div>
+    <footer class="contact-dialog-footer"><button class="contact-secondary-button" id="cancelContactModal" type="button">Batal</button><button class="contact-primary-button" id="saveContactButton" type="submit">Simpan kontak</button></footer>
+  </form>
+</dialog>
+
+<dialog id="deleteContactModal" class="contact-confirm-dialog">
+  <div class="contact-delete-icon" aria-hidden="true">⌫</div>
+  <h2>Hapus kontak ini?</h2>
+  <p><strong id="deleteContactName"></strong> akan dihapus dari daftar kontak.</p>
+  <footer><button class="contact-secondary-button" id="cancelDeleteContact" type="button">Batal</button><button class="contact-delete-button" id="confirmDeleteContact" type="button">Hapus kontak</button></footer>
+</dialog>

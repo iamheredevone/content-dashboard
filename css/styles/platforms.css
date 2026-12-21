@@ -1,0 +1,719 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --table-text: #39443c;
+  --table-muted: #68736a;
+}
+table,
+table input,
+table select,
+table textarea,
+.table-head,
+.table-foot {
+  font-family: "Poppins", sans-serif;
+}
+table {
+  font-size: 13px;
+}
+th {
+  color: var(--table-muted);
+  font-size: 11px;
+  letter-spacing: 0.35px;
+}
+td {
+  color: var(--table-text);
+}
+td input,
+td textarea,
+td select {
+  color: var(--table-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+td input::placeholder,
+td textarea::placeholder {
+  color: #929b93;
+}
+.date-cell {
+  position: relative;
+  width: 100%;
+  min-width: 118px;
+}
+.date-cell input {
+  min-width: 0 !important;
+  padding-right: 34px !important;
+}
+.date-picker-toggle {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #748176;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.date-picker-toggle:hover {
+  background: #edf4ee;
+  color: #315f3a;
+}
+.date-picker-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.date-picker-popover {
+  position: fixed;
+  z-index: 10000;
+  width: min(282px, calc(100vw - 16px));
+  padding: 13px;
+  border: 1px solid #e4eae3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 48px #1c2b2040;
+  color: #253329;
+  font-family: "Poppins", sans-serif;
+  animation: date-picker-enter 0.14s ease-out;
+}
+.date-picker-popover[hidden] {
+  display: none;
+}
+@keyframes date-picker-enter {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.date-picker-header {
+  display: flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.date-picker-header strong {
+  color: #253329;
+  font-size: 14px;
+  font-weight: 650;
+}
+.date-picker-header button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #66756a;
+}
+.date-picker-header button:hover {
+  background: #edf4ee;
+  color: #315f3a;
+}
+.date-picker-header svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.date-picker-weekday {
+  display: grid;
+  height: 28px;
+  place-items: center;
+  color: #879189;
+  font-size: 10px;
+  font-weight: 650;
+}
+.date-picker-day {
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #36443a;
+  font-size: 12px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.date-picker-day:hover {
+  background: #edf4ee;
+  color: #244f30;
+}
+.date-picker-day.outside-month {
+  color: #b4bcb5;
+}
+.date-picker-day.today {
+  box-shadow: inset 0 0 0 1px #8da991;
+  color: #315f3a;
+  font-weight: 700;
+}
+.date-picker-day.selected {
+  background: #315f3a;
+  color: #fff;
+  font-weight: 700;
+}
+.date-picker-day.selected.today {
+  box-shadow: inset 0 0 0 1px #315f3a;
+}
+.date-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #edf0eb;
+}
+.date-picker-footer button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #4f7057;
+  font-size: 11px;
+  font-weight: 600;
+}
+.date-picker-footer button:hover {
+  background: #edf4ee;
+}
+.table-link-cell {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.table-link-cell input,
+.table-link-cell textarea {
+  padding-right: 36px !important;
+}
+.table-link-action {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid #dce8dc;
+  border-radius: 8px;
+  background: #f1f6f1;
+  color: #315f3a;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.table-link-action:hover {
+  background: #315f3a;
+  color: #fff;
+}
+.table-link-action svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-detail-row strong a {
+  color: #315f3a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.table-head strong {
+  color: #354139;
+}
+.table-head span,
+.table-foot {
+  color: #707a71;
+}
+
+/* Platform tables stay readable on narrow screens; scroll horizontally for remaining fields. */
+.platform-placeholder .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.platform-placeholder table {
+  min-width: 1320px;
+}
+.platform-placeholder th,
+.platform-placeholder td {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.platform-placeholder td input,
+.platform-placeholder td select {
+  min-width: 105px;
+}
+.platform-placeholder td:first-child select {
+  min-width: 100px;
+}
+.platform-head h1 {
+  margin: 4px 0 7px;
+  font-size: 25px;
+}
+#listView #monthLabel {
+  display: none;
+}
+
+/* Use the available viewport for content-plan tables across every platform. */
+.main:has(#listView:not([hidden])),
+.main:has(#platformPlaceholder:not([hidden])) {
+  padding: 18px 20px 20px;
+}
+.main:has(#listView:not([hidden])) .topline,
+.main:has(#platformPlaceholder:not([hidden])) .topline {
+  margin-bottom: 10px;
+}
+.main:has(#listView:not([hidden])) #listView {
+  display: grid;
+  grid-template-columns: minmax(245px, max-content) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: end;
+  margin-top: 2px;
+  padding: 18px;
+}
+.main:has(#listView:not([hidden])) #listView > .platform-head {
+  grid-column: 1;
+  margin-bottom: 0;
+}
+.main:has(#listView:not([hidden])) #listView > .toolbar {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 9px;
+}
+.main:has(#listView:not([hidden])) #listView > .table-card {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.main:has(#listView:not([hidden])) #listView .toolbar,
+.main:has(#platformPlaceholder:not([hidden])) .platform-toolbar {
+  margin-bottom: 9px;
+}
+.main:has(#platformPlaceholder:not([hidden])) .platform-placeholder {
+  display: grid;
+  grid-template-columns: minmax(245px, max-content) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: end;
+  margin-top: 2px;
+  padding: 18px;
+}
+.main:has(#platformPlaceholder:not([hidden])) .platform-head {
+  grid-column: 1;
+  margin: 0;
+}
+.main:has(#platformPlaceholder:not([hidden])) .platform-toolbar {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 9px;
+}
+.main:has(#platformPlaceholder:not([hidden])) .table-card {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.main:has(#listView:not([hidden])) .toolbar .search,
+.main:has(#platformPlaceholder:not([hidden])) .platform-toolbar .search {
+  max-width: 480px;
+}
+.main:has(#listView:not([hidden])) .table-wrap,
+.main:has(#platformPlaceholder:not([hidden])) .table-wrap {
+  height: calc(100dvh - 272px);
+  min-height: 260px;
+  max-height: calc(100dvh - 260px);
+}
+.main:has(#listView:not([hidden])) .table-head,
+.main:has(#platformPlaceholder:not([hidden])) .table-head {
+  padding: 13px 17px 10px;
+}
+.main:has(#listView:not([hidden])) .table-foot,
+.main:has(#platformPlaceholder:not([hidden])) .table-foot {
+  padding: 8px 14px;
+}
+.main:has(#listView:not([hidden])) table td,
+.main:has(#platformPlaceholder:not([hidden])) table td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+@media (max-width: 650px) {
+  .main:has(#listView:not([hidden])),
+  .main:has(#platformPlaceholder:not([hidden])) {
+    padding: 12px 10px 16px;
+  }
+  .main:has(#listView:not([hidden])) #listView,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-placeholder {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding: 12px;
+  }
+  .main:has(#listView:not([hidden])) #listView > .platform-head,
+  .main:has(#listView:not([hidden])) #listView > .toolbar,
+  .main:has(#listView:not([hidden])) #listView > .table-card,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-head,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-toolbar,
+  .main:has(#platformPlaceholder:not([hidden])) .table-card {
+    grid-column: 1;
+  }
+  .main:has(#listView:not([hidden])) #listView > .toolbar,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-toolbar {
+    margin-bottom: 0;
+  }
+  .main:has(#listView:not([hidden])) .table-wrap,
+  .main:has(#platformPlaceholder:not([hidden])) .table-wrap {
+    height: calc(100dvh - 365px);
+    min-height: 220px;
+    max-height: calc(100dvh - 250px);
+  }
+}
+@media (max-width: 1000px) and (min-width: 651px) {
+  .main:has(#listView:not([hidden])) #listView,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-placeholder {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .main:has(#listView:not([hidden])) #listView > .platform-head,
+  .main:has(#listView:not([hidden])) #listView > .toolbar,
+  .main:has(#listView:not([hidden])) #listView > .table-card,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-head,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-toolbar,
+  .main:has(#platformPlaceholder:not([hidden])) .table-card {
+    grid-column: 1;
+  }
+  .main:has(#listView:not([hidden])) #listView > .toolbar,
+  .main:has(#platformPlaceholder:not([hidden])) .platform-toolbar {
+    margin-bottom: 0;
+  }
+  .main:has(#listView:not([hidden])) .table-wrap,
+  .main:has(#platformPlaceholder:not([hidden])) .table-wrap {
+    height: calc(100dvh - 390px);
+  }
+}
+
+/* Keep the content-plan title and controls on one line when space allows.
+   These direct selectors also work when :has() is unavailable. */
+#listView:not([hidden]),
+.platform-placeholder:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(260px, max-content) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: end;
+}
+#listView[hidden],
+.platform-placeholder[hidden] {
+  display: none !important;
+}
+#listView:not([hidden]) > .platform-head,
+.platform-placeholder:not([hidden]) > .platform-head {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+}
+#listView:not([hidden]) > .toolbar,
+.platform-placeholder:not([hidden]) > .platform-toolbar {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 9px;
+}
+#listView:not([hidden]) > .table-card,
+.platform-placeholder:not([hidden]) > .table-card {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+#listView:not([hidden]) > .toolbar .search,
+.platform-placeholder:not([hidden]) > .platform-toolbar .search {
+  flex: 1 1 180px;
+  min-width: 120px;
+  max-width: 410px;
+}
+#listView:not([hidden]) .table-wrap,
+.platform-placeholder:not([hidden]) .table-wrap {
+  height: calc(100dvh - 272px);
+  min-height: 280px;
+  max-height: calc(100dvh - 220px);
+}
+@media (max-width: 1120px) {
+  #listView:not([hidden]),
+  .platform-placeholder:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  #listView:not([hidden]) > .platform-head,
+  #listView:not([hidden]) > .toolbar,
+  #listView:not([hidden]) > .table-card,
+  .platform-placeholder:not([hidden]) > .platform-head,
+  .platform-placeholder:not([hidden]) > .platform-toolbar,
+  .platform-placeholder:not([hidden]) > .table-card {
+    grid-column: 1;
+  }
+  #listView:not([hidden]) > .toolbar,
+  .platform-placeholder:not([hidden]) > .platform-toolbar {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  #listView:not([hidden]) .table-wrap,
+  .platform-placeholder:not([hidden]) .table-wrap {
+    height: calc(100dvh - 365px);
+    min-height: 220px;
+    max-height: calc(100dvh - 250px);
+  }
+}
+
+#listActions {
+  display: flex;
+}
+#listActions[hidden] {
+  display: none;
+}
+.platform-head > .btn {
+  display: none;
+}
+.table-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.month-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 24px 80px #17231b33;
+  color: var(--ink);
+}
+.month-dialog::backdrop {
+  background: #17231b66;
+  backdrop-filter: blur(2px);
+}
+.month-dialog form {
+  padding: 30px;
+  overflow: visible;
+}
+.month-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+.month-dialog p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.app-notice-dialog {
+  width: min(430px, calc(100vw - 32px));
+}
+.app-notice-dialog form {
+  padding: 24px 26px;
+}
+.app-notice-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+.app-notice-head h2 {
+  margin: 3px 0 0;
+}
+.app-notice-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf5ef;
+  color: #3c6947;
+  font-size: 20px;
+  font-weight: 700;
+}
+.app-confirm-icon {
+  background: #fff5e8;
+  color: #9b6b2f;
+}
+.app-notice-dialog p {
+  margin: 0;
+  line-height: 1.55;
+}
+.app-notice-dialog .month-dialog-actions {
+  margin-top: 22px;
+}
+.month-dialog-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.month-dialog-fields label {
+  display: grid;
+  gap: 6px;
+  color: #657067;
+  font-size: 12px;
+  font-weight: 600;
+}
+.month-dialog-fields select.native-select-hidden {
+  display: none;
+}
+.custom-select {
+  position: relative;
+}
+.custom-select-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  padding: 11px 12px;
+  color: #465149;
+  text-align: left;
+  font-weight: 500;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.custom-select-trigger:hover,
+.custom-select-trigger:focus-visible {
+  border-color: #9db5a0;
+  box-shadow: 0 0 0 3px #edf4ee;
+  outline: 0;
+}
+.custom-select-trigger span {
+  color: #89948b;
+  margin-left: 8px;
+}
+.custom-select-menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid #e7ebe4;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 28px #1d2d211a;
+}
+.custom-select-menu#monthMenu:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-height: none;
+  overflow: visible;
+}
+.custom-select-menu[hidden] {
+  display: none;
+}
+.custom-select-option {
+  width: 100%;
+  display: block;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #4b554d;
+  padding: 9px 10px;
+  text-align: left;
+  font: inherit;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.custom-select-option:hover {
+  background: #f1f6f1;
+  color: #315b38;
+}
+.custom-select-option.selected {
+  background: #e9f1e9;
+  color: #315b38;
+  font-weight: 600;
+}
+.native-table-select {
+  display: none !important;
+}
+.table-dropdown {
+  min-width: 100px;
+}
+.table-dropdown-trigger {
+  width: 100%;
+  min-width: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--table-text, #39443c);
+  padding: 7px 8px;
+  text-align: left;
+  font: inherit;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.table-dropdown-trigger:hover,
+.table-dropdown-trigger:focus-visible {
+  background: #fff;
+  border-color: #dce7dc;
+  box-shadow: 0 2px 8px #263a2b12;
+  outline: none;
+}
+.table-dropdown-trigger span {
+  color: #87938a;
+  font-size: 11px;
+}
+.table-dropdown-menu[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-height: min(280px, calc(100dvh - 24px));
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid #e7ebe4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 30px #1d2d2126;
+}
+.table-dropdown-option {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #4b554d;
+  padding: 9px 11px;
+  text-align: left;
+  font: inherit;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.table-dropdown-option:hover {
+  background: #f1f6f1;
+  color: #315b38;
+}
+.table-dropdown-option.selected {
+  background: #e9f1e9;
+  color: #315b38;
+  font-weight: 600;
+}

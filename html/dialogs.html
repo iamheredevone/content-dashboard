@@ -1,0 +1,464 @@
+<div
+  class="chat-image-modal"
+  id="chatImageModal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Pratinjau gambar"
+>
+  <div class="chat-image-modal-panel">
+    <div class="chat-image-modal-toolbar">
+      <span id="chatImageModalName">Pratinjau gambar</span>
+      <div>
+        <a class="btn" id="chatImageModalDownload" download>Unduh</a
+        ><button
+          class="btn"
+          id="chatImageModalClose"
+          type="button"
+          aria-label="Tutup pratinjau"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+    <img id="chatImageModalImage" alt="Gambar lampiran" />
+  </div>
+</div>
+<dialog
+  id="appNoticeDialog"
+  class="month-dialog task-dialog app-notice-dialog"
+  aria-labelledby="appNoticeHeading"
+>
+  <form method="dialog" novalidate>
+    <div class="app-notice-head">
+      <span class="app-notice-icon" aria-hidden="true">!</span>
+      <div>
+        <div class="eyebrow">Pemberitahuan</div>
+        <h2 id="appNoticeHeading">Periksa isian</h2>
+      </div>
+    </div>
+    <p id="appNoticeMessage"></p>
+    <div class="month-dialog-actions">
+      <button class="btn primary" type="submit" autofocus>Mengerti</button>
+    </div>
+  </form>
+</dialog>
+<dialog
+  id="appConfirmDialog"
+  class="month-dialog task-dialog app-notice-dialog"
+  aria-labelledby="appConfirmHeading"
+>
+  <form method="dialog" novalidate>
+    <div class="app-notice-head">
+      <span class="app-notice-icon app-confirm-icon" aria-hidden="true">?</span>
+      <div>
+        <div class="eyebrow">Konfirmasi tindakan</div>
+        <h2 id="appConfirmHeading">Konfirmasi</h2>
+      </div>
+    </div>
+    <p id="appConfirmMessage"></p>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="appConfirmCancel">Batal</button>
+      <button class="btn primary" type="button" id="appConfirmAccept">
+        Konfirmasi
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog
+  id="chatDeleteDialog"
+  class="month-dialog task-dialog chat-delete-dialog"
+>
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Konfirmasi tindakan</div>
+    <h2>Hapus pesan chat?</h2>
+    <p>
+      Pesan ini akan dihapus dari chat untuk semua akun dan tidak dapat
+      dipulihkan.
+    </p>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelChatDelete">Batal</button
+      ><button class="btn danger" type="button" id="confirmChatDelete">
+        Hapus pesan
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="addMonthDialog" class="month-dialog">
+  <form method="dialog" novalidate id="addMonthForm">
+    <div class="eyebrow">Buat baris bulanan</div>
+    <h2>Tambah konten satu bulan</h2>
+    <p>
+      Pilih bulan dan tahun. Dashboard akan menyiapkan satu baris untuk setiap
+      tanggal yang belum ada.
+    </p>
+    <div class="month-dialog-fields">
+      <label
+        >Bulan
+        <div class="custom-select">
+          <button type="button" class="custom-select-trigger" id="monthTrigger">
+            Pilih bulan <span>⌄</span>
+          </button>
+          <div class="custom-select-menu" id="monthMenu" hidden></div>
+        </div>
+        <select id="addMonthSelect" class="native-select-hidden">
+          <option value="">Pilih bulan</option>
+          <option value="01">Januari</option>
+          <option value="02">Februari</option>
+          <option value="03">Maret</option>
+          <option value="04">April</option>
+          <option value="05">Mei</option>
+          <option value="06">Juni</option>
+          <option value="07">Juli</option>
+          <option value="08">Agustus</option>
+          <option value="09">September</option>
+          <option value="10">Oktober</option>
+          <option value="11">November</option>
+          <option value="12">Desember</option>
+        </select></label
+      >
+      <label
+        >Tahun
+        <div class="custom-select">
+          <button type="button" class="custom-select-trigger" id="yearTrigger">
+            Pilih tahun <span>⌄</span>
+          </button>
+          <div class="custom-select-menu" id="yearMenu" hidden></div>
+        </div>
+        <select id="addYearSelect" class="native-select-hidden">
+          <option value="">Pilih tahun</option>
+        </select></label
+      >
+    </div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelAddMonth">Batal</button
+      ><button class="btn primary" type="button" id="confirmAddMonth">
+        Buat konten
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="taskStartDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Target pengerjaan</div>
+    <h2>Mulai mengerjakan task</h2>
+    <p id="taskStartTitle">
+      Tentukan estimasi dan deadline sebelum task masuk ke In progress.
+    </p>
+    <div class="task-form-grid">
+      <fieldset class="duration-field">
+        <legend>Waktu pengerjaan</legend>
+        <label
+          >Hari<input
+            id="durationDays"
+            type="number"
+            min="0"
+            step="1"
+            value="0" /></label
+        ><label
+          >Jam<input
+            id="durationHours"
+            type="number"
+            min="0"
+            max="23"
+            step="1"
+            value="0" /></label
+        ><label
+          >Menit<input
+            id="durationMinutes"
+            type="number"
+            min="0"
+            max="59"
+            step="1"
+            value="0"
+        /></label>
+      </fieldset>
+      <label
+        >Prioritas<select id="taskPriority" required>
+          <option value="">Pilih prioritas</option>
+          <option value="Tinggi">Tinggi</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Rendah">Rendah</option>
+        </select></label
+      >
+      <label>Deadline<input id="taskDeadline" type="date" required /></label>
+    </div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelStartTask">Batal</button
+      ><button class="btn primary" type="button" id="confirmStartTask">
+        Mulai mengerjakan
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="taskDetailDialog" class="month-dialog task-detail-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow" id="taskDetailPlatform">Task detail</div>
+    <h2 id="taskDetailTitle">Detail konten</h2>
+    <div id="taskDetailContent" class="task-detail-content"></div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="editTaskStartTime" hidden>
+        Isi waktu mulai aktual
+      </button>
+      <button class="btn" type="button" id="editTaskQcTime" hidden>
+        Isi waktu QC
+      </button>
+      <button class="btn" type="button" id="closeTaskDetail">Tutup</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="editTaskQcDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Data performa</div>
+    <h2>Waktu pertama kali dikirim ke QC</h2>
+    <p id="editTaskQcTitle"></p>
+    <div class="qc-submit-fields">
+      <label class="login-label" for="editTaskQcDate">Tanggal kirim QC
+        <input id="editTaskQcDate" class="login-select" type="date" required />
+      </label>
+      <label class="login-label" for="editTaskQcClock">Pukul kirim QC
+        <input id="editTaskQcClock" class="login-select" type="time" step="1" required />
+      </label>
+    </div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelEditTaskQc">Batal</button>
+      <button class="btn primary" type="button" id="saveEditTaskQc">Simpan waktu QC</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="editTaskStartDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Data performa</div>
+    <h2>Waktu mulai aktual</h2>
+    <p id="editTaskStartTitle"></p>
+    <div class="qc-submit-fields">
+      <label class="login-label" for="editTaskStartDate">Tanggal mulai
+        <input id="editTaskStartDate" class="login-select" type="date" required />
+      </label>
+      <label class="login-label" for="editTaskStartClock">Pukul mulai
+        <input id="editTaskStartClock" class="login-select" type="time" step="1" required />
+      </label>
+    </div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelEditTaskStart">Batal</button>
+      <button class="btn primary" type="button" id="saveEditTaskStart">Simpan waktu mulai</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="qcSubmitDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Review / QC</div>
+    <h2>Kirim hasil untuk QC</h2>
+    <p id="qcTaskTitle">
+      Isi jumlah item jika ada, lalu tambahkan link hasil sebelum mengirim task.
+    </p>
+    <div class="qc-submit-fields">
+      <label class="login-label" for="qcItemCount"
+        >Jumlah item <span>(opsional)</span>
+        <input
+          id="qcItemCount"
+          class="login-select"
+          type="number"
+          min="0"
+          step="1"
+          inputmode="numeric"
+          placeholder="Contoh: 10"
+        />
+      </label>
+      <label class="login-label" for="qcResultLink"
+        >Link hasil task <span>(wajib)</span>
+        <input
+          id="qcResultLink"
+          class="login-select"
+          type="url"
+          placeholder="https://contoh.com/hasil"
+          required
+        />
+      </label>
+    </div>
+    <div id="qcDiscordReplyFields" class="qc-discord-reply-fields" hidden>
+      <p class="qc-discord-reply-hint">
+        Link ini ditampilkan di awal notifikasi. Nama Cabang/Agen diambil dari judul task.
+      </p>
+      <label class="login-label" for="qcDiscordMessageLink"
+        >Link pesan Discord <span>(wajib untuk banner)</span>
+        <input
+          id="qcDiscordMessageLink"
+          class="login-select"
+          type="url"
+          placeholder="https://discord.com/channels/..."
+        />
+      </label>
+    </div>
+    <fieldset class="qc-discord-field">
+      <legend>Notifikasi Discord <span>(pilih satu channel)</span></legend>
+      <div class="qc-discord-groups">
+        <div class="qc-discord-group">
+          <strong>Konten</strong>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="instagram" />Instagram</label>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="tiktok" />TikTok</label>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="youtube" />YouTube</label>
+        </div>
+        <div class="qc-discord-group">
+          <strong>Non Konten</strong>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="design_request" />Permintaan design</label>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="company_banner" />Banner perusahaan</label>
+          <label><input type="radio" name="qcDiscordChannel" data-discord-channel="independent_banner" />Banner independent</label>
+        </div>
+      </div>
+      <p class="qc-discord-send-note">
+        Notifikasi dikirim setelah task dinyatakan lolos QC.
+      </p>
+    </fieldset>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelQcSubmit">Batal</button
+      ><button class="btn primary" type="button" id="confirmQcSubmit">
+        Kirim ke QC
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="revisionDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Review / QC</div>
+    <h2>Task perlu revisi</h2>
+    <p id="revisionTaskTitle">
+      Jelaskan bagian yang perlu diperbaiki sebelum task dikembalikan.
+    </p>
+    <label class="login-label" for="revisionNotes">Detail revisi</label>
+    <textarea
+      id="revisionNotes"
+      class="revision-textarea"
+      rows="5"
+      placeholder="Tuliskan revisi yang diperlukan…"
+      required
+    ></textarea>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelRevision">Batal</button
+      ><button class="btn primary" type="button" id="confirmRevision">
+        Kirim revisi
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog
+  id="confirmDoneTaskDialog"
+  class="month-dialog task-dialog confirm-task-dialog"
+>
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Konfirmasi tindakan</div>
+    <h2 id="confirmDoneTaskTitle">Konfirmasi task</h2>
+    <p id="confirmDoneTaskMessage">Pastikan tindakan ini benar.</p>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelDoneTaskAction">Batal</button
+      ><button class="btn primary" type="button" id="confirmDoneTaskButton">
+        Konfirmasi
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog id="manualTaskDialog" class="month-dialog task-dialog">
+  <form method="dialog" novalidate>
+    <div class="eyebrow">Task tambahan</div>
+    <h2>Tambahkan Task</h2>
+    <div class="task-form-grid">
+      <label
+        >PIC<select id="manualTaskPic" required>
+          <option value="">Pilih PIC</option>
+          <option>Ilham</option>
+          <option>Adha</option>
+          <option>Deby</option>
+          <option>Junin</option>
+        </select></label
+      >
+      <label
+        >Nama Task<select id="manualTaskType">
+          <option value="Dinas Luar">Dinas Luar</option>
+          <option value="LiveStream">LiveStream</option>
+          <option value="Custom">Custom</option>
+        </select></label
+      >
+      <label id="customTaskNameField" hidden
+        >Nama task custom<input
+          id="customTaskName"
+          type="text"
+          placeholder="Masukkan nama task"
+      /></label>
+      <div id="fieldTripFields" class="task-form-grid task-special-fields">
+        <label>Hari &amp; Tanggal<input id="fieldTripDate" type="date" /></label
+        ><label
+          >Tujuan<input
+            id="fieldTripDestination"
+            type="text"
+            placeholder="Tujuan dinas" /></label
+        ><label
+          >Durasi dinas<input
+            id="fieldTripDuration"
+            type="text"
+            placeholder="Contoh: 2 hari"
+        /></label>
+      </div>
+      <div
+        id="liveStreamFields"
+        class="task-form-grid task-special-fields"
+        hidden
+      >
+        <label
+          >Hari &amp; Tanggal<input id="liveStreamDate" type="date" /></label
+        ><label
+          >Lokasi<input
+            id="liveStreamLocation"
+            type="text"
+            placeholder="Lokasi LiveStream"
+        /></label>
+      </div>
+      <div
+        id="customTaskFields"
+        class="task-form-grid task-special-fields"
+        hidden
+      >
+        <fieldset class="duration-field">
+          <legend>Target pengerjaan</legend>
+          <label
+            >Hari<input
+              id="manualDurationDays"
+              type="number"
+              min="0"
+              step="1"
+              value="0" /></label
+          ><label
+            >Jam<input
+              id="manualDurationHours"
+              type="number"
+              min="0"
+              max="23"
+              step="1"
+              value="0" /></label
+          ><label
+            >Menit<input
+              id="manualDurationMinutes"
+              type="number"
+              min="0"
+              max="59"
+              step="1"
+              value="0"
+          /></label>
+        </fieldset>
+        <label
+          >Prioritas<select id="manualPriority">
+            <option value="">Pilih prioritas</option>
+            <option>Tinggi</option>
+            <option>Sedang</option>
+            <option>Rendah</option>
+          </select></label
+        ><label>Deadline<input id="manualDeadline" type="date" /></label>
+      </div>
+    </div>
+    <div class="month-dialog-actions">
+      <button class="btn" type="button" id="cancelManualTask">Batal</button
+      ><button class="btn primary" type="button" id="saveManualTask">
+        Simpan Task
+      </button>
+    </div>
+  </form>
+</dialog>

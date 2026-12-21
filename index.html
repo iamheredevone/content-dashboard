@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Plan — Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css?v=20261219-youtube-size-tag" />
+  </head>
+  <body>
+    <div id="loginPageMount" data-include="html/login.html" hidden></div>
+    <div class="app" id="appShell" hidden>
+      <div id="sidebarMount"></div>
+      <button
+        class="sidebar-backdrop"
+        id="sidebarBackdrop"
+        type="button"
+        aria-label="Tutup sidebar"
+        hidden
+      ></button>
+      <main class="main" id="content-plan">
+        <div class="topline">
+          <div class="topline-context">
+            <button
+              class="btn sidebar-toggle"
+              id="sidebarToggle"
+              type="button"
+              aria-label="Sembunyikan sidebar"
+              aria-expanded="true"
+              title="Sembunyikan sidebar"
+            >
+              <span aria-hidden="true">&#9776;</span>
+            </button>
+            <div class="crumb">
+              Workspace <span> / </span> <b id="crumbTitle">Daftar Content</b>
+            </div>
+          </div>
+          <div class="topline-actions">
+            <div class="actions" id="listActions">
+              <button class="btn" id="importBtn">↥ &nbsp;Import CSV</button
+              ><button class="btn" id="exportBtn">↧ &nbsp;Export CSV</button
+              ><button class="btn danger" id="deleteAllBtn">Hapus semua</button
+              ><button class="btn primary" id="addBtn">
+                ＋ &nbsp;Tambah konten</button
+              ><input id="fileInput" type="file" accept=".csv,text/csv" />
+            </div>
+            <div class="notification-wrap">
+              <button
+                class="btn notification-button"
+                id="notificationButton"
+                aria-label="Notifikasi"
+              >
+                <span>♧</span><span id="notificationBadge" hidden>0</span>
+              </button>
+              <div
+                class="notification-panel"
+                id="notificationPanel"
+                hidden
+              ></div>
+            </div>
+            <button class="btn account-button" id="accountButton">Akun</button>
+          </div>
+        </div>
+        <div
+          id="contentPlanViewMount"
+          data-include="html/content-plan.html"
+        ></div>
+        <div id="dashboardViewMount" data-include="html/dashboard.html"></div>
+        <div id="taskViewMount" data-include="html/task-board.html"></div>
+        <div id="chatViewMount" data-include="html/chat-view.html"></div>
+        <div id="contactListViewMount" data-include="html/contact-list.html"></div>
+      </main>
+    </div>
+    <div id="dialogsMount" data-include="html/dialogs.html"></div>
+    <div class="toast" id="toast">Perubahan tersimpan</div>
+    <script src="js/config.js"></script>
+    <script src="js/include-loader.js?v=20261219-youtube-size-tag" defer></script>
+  </body>
+</html>
